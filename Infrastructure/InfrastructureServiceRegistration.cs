@@ -1,7 +1,11 @@
-﻿using Infrastructure.Persistence;
+﻿using Application.Common.Interfaces;
+using Application.Repositories;
+using Infrastructure.Persistence;
+using Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using ServiceDesk.Infrastructure.Persistence;
 
 namespace Infrastructure
 {
@@ -13,6 +17,10 @@ namespace Infrastructure
             {
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
             });
+            services.AddScoped(typeof(IRepository<>), typeof(EfRepositoryBase<>));
+            services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<ITeamRepository, TeamRepository>();
             return services;
         }
     }
